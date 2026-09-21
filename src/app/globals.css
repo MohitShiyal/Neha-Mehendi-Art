@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-henna-bg: #FFF8EF;
+  --color-henna-cream: #F7EBDD;
+  --color-henna-surface: #F1DEC8;
+  --color-henna-text: #2F1A12;
+  --color-henna-muted: #6E4A3A;
+  --color-henna-primary: #8A3F24;
+  --color-henna-maroon: #7A1F2B;
+  --color-henna-gold: #C79A45;
+  --color-henna-olive: #6F7A3A;
+  --color-henna-whatsapp: #25D366;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+:root {
+  --background: #FFF8EF;
+  --foreground: #2F1A12;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFF8EF;
+  color: #2F1A12;
+  font-family: var(--font-manrope), sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Custom scrollbar matching warm aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF8EF;
+}
+::-webkit-scrollbar-thumb {
+  background: #C79A45;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8A3F24;
+}
