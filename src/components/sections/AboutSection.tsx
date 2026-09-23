@@ -4,6 +4,7 @@ import { ShieldCheck, Sparkles, Heart, CheckCircle2 } from 'lucide-react';
 import { artistProfile } from '@/data/artistProfile';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Badge } from '@/components/ui/Badge';
+import { StainTimeline } from '@/components/ui/StainTimeline';
 
 export const AboutSection: React.FC = () => {
   return (
@@ -94,6 +95,11 @@ export const AboutSection: React.FC = () => {
               💡 <strong>Pro Tip for Brides:</strong> Book your bridal mehendi application 48 hours prior to your wedding day to allow the natural henna stain to peak into its deepest mahogany shade.
             </p>
           </div>
+        </div>
+
+        {/* Interactive Stain Timeline Component */}
+        <div className="mt-14 sm:mt-18">
+          <StainTimeline />
         </div>
       </div>
     </section>

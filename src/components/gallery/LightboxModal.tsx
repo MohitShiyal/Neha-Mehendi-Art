@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useCallback } from 'react';
+import React, { useEffect, useCallback, useState } from 'react';
 import Image from 'next/image';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { GalleryItem } from '@/types';
@@ -23,8 +23,29 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
   onNext,
   onPrev,
 }) => {
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const isOpen = currentIndex !== null && items[currentIndex] !== undefined;
   const currentItem = isOpen ? items[currentIndex] : null;
+
+  // Handle touch swipe on smartphones
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStartX(e.touches[0].clientX);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX === null) return;
+    const touchEndX = e.changedTouches[0].clientX;
+    const deltaX = touchStartX - touchEndX;
+
+    if (deltaX > 45) {
+      // Swiped left -> next photo
+      onNext();
+    } else if (deltaX < -45) {
+      // Swiped right -> prev photo
+      onPrev();
+    }
+    setTouchStartX(null);
+  };
 
   // Handle keyboard events
   const handleKeyDown = useCallback(
@@ -79,8 +100,12 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
         </button>
       </div>
 
-      {/* Main Image Stage */}
-      <div className="relative w-full max-w-4xl flex-1 flex items-center justify-center my-2 sm:my-4">
+      {/* Main Image Stage with Touch Swipe */}
+      <div
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="relative w-full max-w-4xl flex-1 flex items-center justify-center my-2 sm:my-4 select-none touch-pan-y"
+      >
         {/* Previous Button */}
         <button
           onClick={(e) => {

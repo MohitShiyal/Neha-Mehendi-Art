@@ -16,10 +16,12 @@ export const Header: React.FC = () => {
   );
 
   const navLinks = [
-    { label: 'Curated Gallery', href: '#gallery' },
-    { label: 'Services & Packages', href: '#services' },
-    { label: 'The Organic Promise', href: '#about' },
-    { label: 'Bride Reviews', href: '#testimonials' },
+    { label: 'Gallery', href: '#gallery' },
+    { label: 'Planner', href: '#customizer' },
+    { label: 'Packages', href: '#services' },
+    { label: 'Organic Henna', href: '#about' },
+    { label: 'Aftercare', href: '#care-guide' },
+    { label: 'FAQs', href: '#faqs' },
     { label: 'Contact', href: '#contact' },
   ];
 
@@ -57,7 +59,14 @@ export const Header: React.FC = () => {
           </nav>
 
           {/* Desktop WhatsApp Action */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-3.5">
+            <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-henna-cream border border-henna-surface">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span className="font-medium text-xs text-henna-muted">Accepting 2026–2027 Inquiries</span>
+            </div>
             <Button
               href={defaultWaUrl}
               variant="whatsapp"

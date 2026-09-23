@@ -37,10 +37,15 @@ export const Footer: React.FC = () => {
               <Sparkles className="w-4 h-4 text-henna-gold" />
               Navigation
             </h4>
-            <ul className="space-y-2.5 text-sm text-henna-muted">
+            <ul className="space-y-2 text-sm text-henna-muted">
               <li>
                 <a href="#gallery" className="hover:text-henna-primary transition-colors">
                   Curated Gallery
+                </a>
+              </li>
+              <li>
+                <a href="#customizer" className="hover:text-henna-primary transition-colors">
+                  Interactive Planner
                 </a>
               </li>
               <li>
@@ -54,8 +59,18 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
+                <a href="#care-guide" className="hover:text-henna-primary transition-colors">
+                  Stain Aftercare Guide
+                </a>
+              </li>
+              <li>
                 <a href="#testimonials" className="hover:text-henna-primary transition-colors">
                   Real Bride Reviews
+                </a>
+              </li>
+              <li>
+                <a href="#faqs" className="hover:text-henna-primary transition-colors">
+                  Bridal FAQs
                 </a>
               </li>
               <li>

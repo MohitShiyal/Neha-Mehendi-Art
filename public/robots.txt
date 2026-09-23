@@ -1,0 +1,5 @@
+# Robots.txt for Neha Mehendi Artist
+User-agent: *
+Allow: /
+
+Sitemap: https://neha-mehendi.vercel.app/sitemap.xml
