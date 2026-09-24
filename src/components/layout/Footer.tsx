@@ -1,4 +1,5 @@
-import { Phone, MapPin, Heart, Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import { Phone, MapPin, Heart, Sparkles, Lock } from 'lucide-react';
 import { artistProfile } from '@/data/artistProfile';
 import { buildWhatsAppUrl } from '@/lib/utils';
 
@@ -131,9 +132,19 @@ export const Footer: React.FC = () => {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-henna-muted">
           <p>© {new Date().getFullYear()} {artistProfile.brandName}. All rights reserved.</p>
-          <p className="flex items-center gap-1">
-            Handcrafted with <Heart className="w-3.5 h-3.5 text-henna-maroon fill-current inline" /> for brides & celebrations in Mumbai
-          </p>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/login"
+              className="text-[11px] text-henna-muted/60 hover:text-henna-primary transition-colors flex items-center gap-1 font-medium"
+            >
+              <Lock className="w-3 h-3" />
+              <span>Artist Portal</span>
+            </Link>
+            <span className="text-henna-surface">•</span>
+            <p className="flex items-center gap-1">
+              Handcrafted with <Heart className="w-3.5 h-3.5 text-henna-maroon fill-current inline" /> for brides & celebrations in Mumbai
+            </p>
+          </div>
         </div>
       </div>
     </footer>
