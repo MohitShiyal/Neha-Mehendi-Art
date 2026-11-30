@@ -1,0 +1,5 @@
+# Netlify redirect rules for single-page and static routing
+/admin/   /admin/index.html   200
+/login/   /login/index.html   200
+/carousel/ /carousel/index.html 200
+

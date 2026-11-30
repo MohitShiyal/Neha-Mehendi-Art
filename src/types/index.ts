@@ -46,6 +46,7 @@ export interface ArtistProfile {
   location: {
     city: string;
     state: string;
+    keyZones?: string[];
     travelRadiusNote: string;
   };
   contact: {

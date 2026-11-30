@@ -14,8 +14,8 @@ export const ContactSection: React.FC = () => {
     <section id="contact" className="py-16 md:py-24 bg-henna-bg scroll-mt-20">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Get in Touch"
-          title="Reserve Your Date with Neha"
+          eyebrow="Direct Inquiries"
+          title="Get in Touch with Mrs. Neha"
           description="Dates fill up quickly during peak wedding and festive seasons. Inquire directly on WhatsApp or call to check availability for your special date."
         />
 
@@ -30,7 +30,7 @@ export const ContactSection: React.FC = () => {
             </h3>
 
             <p className="text-henna-muted text-base sm:text-lg leading-relaxed">
-              Skip lengthy forms! Tap below to open a direct WhatsApp chat with Neha. Simply share your occasion, expected date, and location to receive instant availability and package details.
+              Skip lengthy forms! Tap below to open a direct WhatsApp chat with Mrs. Neha. Simply share your occasion, expected date, and location to receive instant availability and package details.
             </p>
 
             {/* Main Conversion CTA */}
@@ -60,8 +60,33 @@ export const ContactSection: React.FC = () => {
               </Button>
             </div>
 
+            {/* Service Zones & Travel Radius */}
+            <div className="pt-6 border-t border-henna-surface/80 space-y-3">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-sm text-henna-text font-medium">
+                <div className="flex items-center gap-1.5 text-henna-primary">
+                  <MapPin className="w-4 h-4 text-henna-gold shrink-0" />
+                  <span className="font-semibold">Key Mumbai Service Zones:</span>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-1.5">
+                  {(artistProfile.location.keyZones || ['South Mumbai', 'Bandra', 'Juhu', 'Worli', 'Powai', 'Thane']).map((zone) => (
+                    <span
+                      key={zone}
+                      className="px-2.5 py-0.5 rounded-full bg-white/80 border border-henna-surface text-xs font-semibold text-henna-text"
+                    >
+                      {zone}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#800000]/10 border border-[#800000]/25 text-[#800000] text-xs font-semibold">
+                <Sparkles className="w-3.5 h-3.5 text-henna-gold" />
+                <span>Available for Destination Weddings Worldwide</span>
+              </div>
+            </div>
+
             {/* Alternative Instagram Link */}
-            <div className="pt-6 border-t border-henna-surface/80 flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-henna-muted">
+            <div className="pt-4 border-t border-henna-surface/80 flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-henna-muted">
               <a
                 href={artistProfile.contact.instagramUrl}
                 target="_blank"
@@ -73,11 +98,6 @@ export const ContactSection: React.FC = () => {
                 </svg>
                 <span>Follow {artistProfile.contact.instagramHandle} on Instagram</span>
               </a>
-
-              <div className="inline-flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-henna-gold" />
-                <span>{artistProfile.location.travelRadiusNote}</span>
-              </div>
             </div>
           </div>
         </div>

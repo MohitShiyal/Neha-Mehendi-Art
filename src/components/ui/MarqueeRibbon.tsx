@@ -5,7 +5,7 @@ export const MarqueeRibbon: React.FC = () => {
   const highlights = [
     'Royal Rajasthani Artistry',
     '100% Pure Organic Sojat Henna',
-    '20+ Years Dedicated Craftsmanship',
+    '25+ Years Dedicated Craftsmanship',
     '1,500+ Brides Adorned',
     'Deep Mahogany Stain Guarantee',
     'Available Across Mumbai & Destinations',

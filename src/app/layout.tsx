@@ -1,21 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import { artistProfile } from "@/data/artistProfile";
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
 
 export const viewport: Viewport = {
   themeColor: "#FFF8EF",
@@ -26,12 +11,14 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://neha-mehendi.vercel.app"),
-  title: `${artistProfile.brandName} | Luxury Bridal & Occasion Mehendi Artist in Mumbai`,
-  description: `${artistProfile.tagline}. Specializing in royal Rajasthani bridal mehendi, sacred traditional motifs, and contemporary Arabic trails with 100% natural organic henna. Inquire directly on WhatsApp.`,
+  title: `${artistProfile.brandName} | 25+ Years of Royal Bridal Artistry in Mumbai`,
+  description: `${artistProfile.tagline}. 25+ Years of Royal Bridal Artistry in Mumbai. Specializing in royal Rajasthani bridal mehendi, sacred traditional motifs, and contemporary Arabic trails with 100% natural organic henna. Inquire directly on WhatsApp.`,
   keywords: [
+    "25+ Years Experience Mehendi Artist",
+    "Royal Bridal Artistry Mumbai",
     "Mehendi Artist Mumbai",
     "Bridal Mehendi Mumbai",
-    "Wedding Henna Artist",
+    "Wedding Henna Artist Mumbai",
     "Organic Henna Cones",
     "Rajasthani Bridal Mehendi",
     "Neha Mehendi Artist",
@@ -40,8 +27,8 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: artistProfile.name }],
   openGraph: {
-    title: `${artistProfile.brandName} | Bridal & Occasion Mehendi Artist`,
-    description: `Handcrafted bridal mehendi designs made with 100% pure organic henna. Based in Mumbai, available for destination weddings.`,
+    title: `${artistProfile.brandName} | 25+ Years of Royal Bridal Artistry in Mumbai`,
+    description: `25+ Years of Royal Bridal Artistry in Mumbai by Neha Shiyal. Handcrafted bridal mehendi designs made with 100% pure organic henna. Available across Mumbai and destination weddings.`,
     url: "https://neha-mehendi.vercel.app",
     siteName: artistProfile.brandName,
     images: [
@@ -49,7 +36,7 @@ export const metadata: Metadata = {
         url: "/images/og-cover.jpg",
         width: 1200,
         height: 630,
-        alt: `${artistProfile.brandName} - Royal Bridal Mehendi Showcase`,
+        alt: `${artistProfile.brandName} - 25+ Years of Royal Bridal Artistry in Mumbai`,
       },
     ],
     locale: "en_IN",
@@ -62,7 +49,7 @@ const jsonLd = {
   "@type": "BeautySalon",
   name: artistProfile.brandName,
   image: "https://neha-mehendi.vercel.app/images/og-cover.jpg",
-  description: `${artistProfile.tagline}. With over 20 years of craftsmanship, creating royal Rajasthani bridal, sacred traditional motifs, and 100% natural organic henna mehendi.`,
+  description: `${artistProfile.tagline}. 25+ Years of Royal Bridal Artistry in Mumbai, creating royal Rajasthani bridal, sacred traditional motifs, and 100% natural organic henna mehendi.`,
   telephone: artistProfile.contact.phone,
   url: "https://neha-mehendi.vercel.app",
   priceRange: "$$",
@@ -115,9 +102,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${manrope.variable} h-full antialiased scroll-smooth`}
+      className="h-full antialiased scroll-smooth"
     >
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

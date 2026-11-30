@@ -4,13 +4,14 @@ export const artistProfile: ArtistProfile = {
   name: 'Neha Shiyal',
   brandName: 'Neha Mehendi Artist',
   tagline: 'Handcrafted Bridal & Festive Mehendi with 100% Organic Henna',
-  bio: 'With over 20 years of dedicated craftsmanship, I create bespoke mehendi designs that bring timeless elegance to your celebrations. Specializing in intricate royal Rajasthani bridal, sacred traditional motifs, and contemporary patterns, every design is hand-drawn with fresh, chemical-free henna paste prepared with pure essential oils for a rich, deep mahogany stain.',
-  yearsOfExperience: 20,
+  bio: 'With over 25 years of dedicated craftsmanship, I create bespoke mehendi designs that bring timeless elegance to your celebrations. Specializing in intricate royal Rajasthani bridal, sacred traditional motifs, and contemporary patterns, every design is hand-drawn with fresh, chemical-free henna paste prepared with pure essential oils for a rich, deep mahogany stain.',
+  yearsOfExperience: 25,
   bridesAdorned: 1500,
   location: {
     city: 'Mumbai',
     state: 'Maharashtra',
-    travelRadiusNote: 'Available anywhere in Mumbai & travels outside Mumbai / destination weddings upon request',
+    keyZones: ['South Mumbai', 'Bandra', 'Juhu', 'Worli', 'Powai', 'Thane'],
+    travelRadiusNote: 'Serving South Mumbai, Bandra, Juhu, Worli, Powai, Thane & Destination Weddings worldwide upon request',
   },
   contact: {
     phone: '+919833442974',

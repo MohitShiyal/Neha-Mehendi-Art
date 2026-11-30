@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'maroon' | 'whatsapp' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'outline' | 'maroon' | 'whatsapp' | 'ghost' | 'ochre';
   size?: 'sm' | 'md' | 'lg';
   href?: string;
   isExternal?: boolean;
@@ -33,17 +33,19 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variantStyles = {
     primary:
-      'bg-henna-primary text-white hover:bg-[#72321b] shadow-md hover:shadow-lg shadow-henna-primary/20',
+      'bg-[#800000] text-[#FFFDD0] hover:bg-[#660000] shadow-md hover:shadow-xl shadow-[#800000]/25 border border-[#FFFDD0]/40 font-semibold',
+    ochre:
+      'bg-[#800000] text-[#FFFDD0] hover:bg-[#660000] shadow-md hover:shadow-xl shadow-[#800000]/30 hover:scale-[1.02] border border-[#FFFDD0]/50 font-bold',
     secondary:
-      'bg-henna-cream text-henna-primary border border-henna-surface hover:bg-henna-surface',
+      'bg-[#FFFDD0] text-[#800000] border-2 border-[#800000] hover:bg-[#800000] hover:text-[#FFFDD0] font-semibold shadow-sm',
     outline:
-      'bg-transparent text-henna-primary border-2 border-henna-primary hover:bg-henna-primary hover:text-white',
+      'bg-transparent text-[#800000] border-2 border-[#800000] hover:bg-[#800000] hover:text-[#FFFDD0] font-semibold',
     maroon:
-      'bg-henna-maroon text-white hover:bg-[#621721] shadow-md hover:shadow-lg shadow-henna-maroon/20',
+      'bg-[#800000] text-[#FFFDD0] hover:bg-[#660000] shadow-md hover:shadow-lg shadow-[#800000]/25 font-semibold',
     whatsapp:
       'bg-henna-whatsapp text-white hover:bg-[#20b858] shadow-md hover:shadow-lg shadow-henna-whatsapp/25 font-semibold',
     ghost:
-      'bg-transparent text-henna-text hover:bg-henna-cream hover:text-henna-primary',
+      'bg-transparent text-[#800000] hover:bg-[#800000]/10 hover:text-[#800000]',
   };
 
   const combinedClasses = cn(baseStyles, sizeStyles[size], variantStyles[variant], className);

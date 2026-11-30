@@ -4,11 +4,11 @@
 - **Client**: Neha Shiyal (Brand: Neha Mehendi Artist).
 - **Phone / WhatsApp**: +91 98334 42974 (wa.me/919833442974).
 - **Instagram**: @nehashiyal83 (https://www.instagram.com/nehashiyal83).
+- **Admin Email**: nehashiyal011983@gmail.com
 - **Location**: Mumbai (anywhere in Mumbai + travels outside / destination weddings on request).
-- **Objective**: Mobile-first portfolio & booking inquiry website shared via WhatsApp, Instagram, and referrals.
-- **Key Goal**: Convert visitors to direct WhatsApp inquiries with pre-filled event details.
-- **Stack**: Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Lucide React, Vercel.
-- **Constraint**: Zero backend/database/login/payments in Version 1. 100% static data & local image optimization.
+- **Objective**: Mobile-first portfolio & booking inquiry website shared via WhatsApp, Instagram, and referrals + Private Booking Area for Kaki.
+- **Key Goal**: Convert visitors to direct WhatsApp inquiries with pre-filled event details + provide Kaki with private booking management and reminder tracking.
+- **Stack**: Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Lucide React, Supabase (Auth + PostgreSQL), Vercel.
 
 ---
 
@@ -26,42 +26,34 @@
 | **Phase 8** | Responsive Polish & Innovation | 🟢 Completed | 2026-09-23 |
 | **Phase 9** | SEO & Performance Optimization | 🟢 Completed | 2026-09-23 |
 | **Phase 10** | Vercel Deployment & Production Build | 🟢 Completed | 2026-09-23 |
-| **Phase 11** | Post-Launch Enhancements (V2) & Handoff | 🟢 Completed | 2026-09-23 |
+| **Phase 11** | Post-Launch Enhancements & Handoff | 🟢 Completed | 2026-09-23 |
+| **Extension**| Kaki's Private Booking Portal & Supabase | 🟢 Completed | 2026-09-24 |
 
 ---
 
 ## 3. Key Architecture & Design Decisions
-- **Framework & Routing**: Next.js App Router (`src/app/`) with TypeScript for reliable type contracts.
-- **Color System**:
-  - Background Ivory: `#FFF8EF`
-  - Soft Cream: `#F7EBDD`
-  - Warm Beige Surface: `#F1DEC8`
-  - Deep Brown Text: `#2F1A12`
-  - Muted Brown: `#6E4A3A`
-  - Henna Brown Primary: `#8A3F24`
-  - Deep Maroon Secondary: `#7A1F2B`
-  - Muted Gold Accent: `#C79A45`
-  - Olive Highlight: `#6F7A3A`
-- **Typography**: `Cormorant Garamond` (editorial serif headings) + `Manrope` (clean, readable body).
-- **Inquiry Mechanism**: WhatsApp URL generation (`https://wa.me/...`) with pre-filled message:
-  `"Hi, I saw your mehendi work on your website. I want to ask about booking for [occasion] on [date]."`
-- **Asset Storage**: High-resolution local imagery in `public/images/` served via `next/image`.
-- **Data Architecture**: Static typed records in `src/data/` (`artistProfile.ts`, `galleryData.ts`, `servicesData.ts`, `testimonialsData.ts`).
-- **Experience Calibration**: 20+ years of dedicated artistry with 1,500+ brides adorned across Mumbai and destination weddings.
-- **Equal Limelight Gallery**: Zero category filters and zero subjective "featured" badges per client instruction. All 7 authentic handcrafted designs receive equal prominence in an unfragmented, luxurious showcase with full-screen lightbox viewing.
-- **Innovative "Live & Moving" Features**:
-  1. *Marquee Ribbon*: Infinite moving celebration highlights banner.
-  2. *Henna Stain Timeline*: 3-stage interactive oxidation visualizer (0h Orange -> 24h Amber -> 48h Royal Mahogany).
-  3. *Henna Customizer / Planner*: Interactive booking calculator dynamically projecting hours and tailoring pre-filled WhatsApp queries.
-  4. *Stain Aftercare Masterclass*: Interactive Do's and Don'ts checklist for darkest stains.
-  5. *Bridal FAQ Accordion*: Accessible, smooth accordion answering top bridal booking questions.
+- **Framework & Routing**: Next.js App Router (`src/app/`) with TypeScript.
+- **Public Site Privacy**: Public website remains completely frictionless with direct WhatsApp messaging and Interactive Customizer. Zero accounts or rigid forms for clients.
+- **Database & Auth**: Supabase PostgreSQL database + Supabase Authentication.
+  - Table: `bookings` with Row Level Security (RLS).
+  - Only authenticated admin (`nehashiyal011983@gmail.com`) can read, create, update, and delete bookings.
+- **Private Admin Dashboard (`/admin`)**:
+  - Chronological booking list sorted by `event_date` ASC.
+  - Automatic **1-month (30-day) "Reminder Due"** alert for upcoming confirmed events.
+  - **"Prepare WhatsApp Reminder"** button opening `wa.me/<clientPhone>` with pre-filled respectful reminder message.
+  - Toggle to mark reminder as sent (`reminder_sent: true`).
+  - Quick status updates (*Confirmed, Pending, Completed, Cancelled*).
+  - Mobile-friendly **`+ Add Booking`** modal for 20-second entry from phone calls, WhatsApp, or relatives.
+- **Login Portal (`/login`)**:
+  - Protected with session verification, password visibility toggle, and error handling.
+  - Discreet "Artist Portal" link in footer for quick mobile access.
 
 ---
 
 ## 4. Phase Execution Summary
-- **Phases 1–3**: Foundation, typed data models, 7 authentic mehendi images cropped/optimized, custom Tailwind CSS v4 design tokens, and atomic UI buttons/badges/headings.
-- **Phases 4–7**: Header with live inquiry pulse indicator, sticky mobile & desktop WhatsApp triggers, Hero section with 20yr trust statistics, 7-photo equal limelight showcase with keyboard & touch-swipe lightbox, 4 service tiers, and 100% organic henna guarantee.
-- **Phase 8**: Responsive polish (375px+ tested), interactive `HennaCustomizer`, `CareGuideSection`, `FaqSection`, `MarqueeRibbon`, `StainTimeline`, and branded `not-found.tsx`.
-- **Phase 9**: Google `LocalBusiness` / `BeautySalon` JSON-LD schema with geo-coordinates, rating, and opening hours; full OpenGraph/Twitter card metadata; `robots.txt` and `sitemap.ts`.
-- **Phase 10**: Production build verification with Turbopack (`npm.cmd run build` exited with code 0; all pages statically pre-rendered).
-- **Phase 11**: Handoff documentation and maintenance guide created.
+- **Phases 1–7**: Foundation, 7 authentic mehendi photos, warm bridal palette, responsive header/footer, clean hero section with 20yr stats, equal-limelight gallery, 4 service tiers, and 100% organic henna pledge.
+- **Phase 8**: Interactive `HennaCustomizer`, `CareGuideSection`, `FaqSection`, `MarqueeRibbon`, `StainTimeline`, and branded `not-found.tsx`.
+- **Phase 9**: Google `BeautySalon` / `LocalBusiness` JSON-LD schema with geo-coordinates, rating, opening hours, and `sitemap.xml`.
+- **Phase 10**: Production build verification with Turbopack (`npm.cmd run build` exited with code 0).
+- **Extension**: Full private booking portal (`/login`, `/admin`, `BookingCard`, `BookingModal`, `reminderUtils`, `supabase.ts`).
+- **3D Polish & ThreeUI**: Integrated luxury 3D Sable Dock (`AnimatedTopDock`, `useDockController` spring dynamics, 3D drop/scale, gold-beveled obsidian glass), 3D tactile trust cards, 3D floating certified organic seal, and physical button elevations.

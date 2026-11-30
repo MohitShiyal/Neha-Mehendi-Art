@@ -93,6 +93,7 @@ export const HennaCustomizer: React.FC = () => {
   const [selectedOccasion, setSelectedOccasion] = useState<string>('bridal');
   const [selectedCoverage, setSelectedCoverage] = useState<string>('full-elbow');
   const [selectedGuests, setSelectedGuests] = useState<string>('solo');
+  const [addStoryMotifs, setAddStoryMotifs] = useState<boolean>(false);
 
   // Calculate dynamic estimates
   const estimates = useMemo(() => {
@@ -131,15 +132,23 @@ export const HennaCustomizer: React.FC = () => {
       advice = 'Ideal for festivals and special family milestones.';
     }
 
+    if (addStoryMotifs) {
+      durationText += ' (+1 Hr Custom Art)';
+    }
+
     // Occasion and Coverage labels for WhatsApp template
     const occLabel = occasions.find((o) => o.id === selectedOccasion)?.label || selectedOccasion;
     const covLabel = coverages.find((c) => c.id === selectedCoverage)?.label || selectedCoverage;
     const gstLabel = guestOptions.find((g) => g.id === selectedGuests)?.label || selectedGuests;
 
+    const storyMotifsText = addStoryMotifs
+      ? '\n• Custom Motifs: Yes (Proposal Scene, Skyline, Couple Portraits + 1-on-1 Consultation)'
+      : '';
+
     const message = `Hi Neha, I customized a mehendi inquiry on your website:
 • Occasion: ${occLabel}
 • Coverage: ${covLabel}
-• Gathering: ${gstLabel}
+• Gathering: ${gstLabel}${storyMotifsText}
 
 Could you please share your availability and package details? My expected date is: [Enter Date] at [Location / City].`;
 
@@ -153,8 +162,9 @@ Could you please share your availability and package details? My expected date i
       occLabel,
       covLabel,
       gstLabel,
+      addStoryMotifs,
     };
-  }, [selectedOccasion, selectedCoverage, selectedGuests]);
+  }, [selectedOccasion, selectedCoverage, selectedGuests, addStoryMotifs]);
 
   return (
     <section id="customizer" className="py-16 md:py-24 bg-henna-bg/60 border-y border-henna-surface/80 scroll-mt-20">
@@ -273,6 +283,43 @@ Could you please share your availability and package details? My expected date i
                   );
                 })}
               </div>
+
+              {/* Step 2 Add-On: Story Motifs Checkbox / Toggle */}
+              <div className="mt-3.5">
+                <label
+                  onClick={() => setAddStoryMotifs((prev) => !prev)}
+                  className={cn(
+                    'flex items-start gap-3 p-4 rounded-2xl border transition-all duration-200 cursor-pointer select-none',
+                    addStoryMotifs
+                      ? 'bg-[#FFFDD0] border-[#800000] ring-2 ring-[#800000]/25 shadow-sm'
+                      : 'bg-white/70 border-henna-surface hover:bg-[#FFFDD0]/60'
+                  )}
+                >
+                  <div
+                    className={cn(
+                      'w-5 h-5 rounded-md mt-0.5 border flex items-center justify-center shrink-0 transition-all duration-150',
+                      addStoryMotifs
+                        ? 'border-[#800000] bg-[#800000] text-[#FFFDD0]'
+                        : 'border-henna-muted/40 bg-white'
+                    )}
+                  >
+                    {addStoryMotifs && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-semibold text-sm text-henna-text">
+                        Add Customized Story Motifs (Proposal Scene, Skyline, Couple Portraits)
+                      </span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#800000]/10 text-[#800000]">
+                        Bespoke Art
+                      </span>
+                    </div>
+                    <p className="text-xs text-henna-muted mt-1 leading-relaxed">
+                      Personalize your bridal mehendi with hand-drawn portraits, your first-date city skyline, proposal silhouettes, or hidden initials.
+                    </p>
+                  </div>
+                </label>
+              </div>
             </div>
 
             {/* Step 3: Guest / Party Size */}
@@ -333,6 +380,12 @@ Could you please share your availability and package details? My expected date i
                   Coverage: <strong className="text-henna-text">{estimates.covLabel}</strong> • Party:{' '}
                   <strong className="text-henna-text">{estimates.gstLabel}</strong>
                 </p>
+                {estimates.addStoryMotifs && (
+                  <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#800000]/10 border border-[#800000]/25 text-[#800000] text-xs font-semibold">
+                    <Sparkles className="w-3.5 h-3.5 text-henna-gold" />
+                    <span>Story Motifs &amp; 1-on-1 Consultation Included</span>
+                  </div>
+                )}
               </div>
 
               {/* Dynamic Metrics */}
@@ -364,6 +417,19 @@ Could you please share your availability and package details? My expected date i
                     </span>
                   </div>
                 </div>
+
+                {/* Customized Story Consultation Inclusions Callout */}
+                {estimates.addStoryMotifs && (
+                  <div className="p-3.5 rounded-2xl bg-[#FFFDD0] border border-[#800000]/30 text-xs text-[#800000] space-y-1 animate-in fade-in duration-200">
+                    <div className="flex items-center gap-1.5 font-bold">
+                      <Sparkles className="w-4 h-4 text-[#800000] shrink-0" />
+                      <span>Dedicated Pre-Wedding Story Consultation</span>
+                    </div>
+                    <p className="text-[11px] text-[#800000]/85 leading-relaxed pl-5.5">
+                      Includes a <strong>1-on-1 design consultation</strong> with Neha to personalize your sketch with your proposal scene, city skyline, couple portraits, or custom wedding vows.
+                    </p>
+                  </div>
+                )}
               </div>
 
               {/* Artist Pro-Tip Box */}

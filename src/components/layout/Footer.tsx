@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
           {/* Brand Col */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-henna-primary text-white flex items-center justify-center font-serif text-xl font-bold">
+              <div className="w-10 h-10 rounded-full bg-[#800000] text-[#FFFDD0] border border-[#800000] flex items-center justify-center font-serif text-xl font-bold shadow-sm">
                 N
               </div>
               <span className="font-serif text-2xl font-semibold text-henna-text">
@@ -26,9 +26,35 @@ export const Footer: React.FC = () => {
             <p className="text-henna-muted text-sm md:text-base leading-relaxed max-w-md">
               {artistProfile.tagline}. Handcrafting bespoke bridal, festive, and traditional mehendi designs using 100% freshly prepared organic henna paste.
             </p>
-            <div className="flex items-center gap-2 text-sm text-henna-primary font-medium">
-              <MapPin className="w-4 h-4 shrink-0 text-henna-gold" />
-              <span>{artistProfile.location.travelRadiusNote}</span>
+            <div className="flex items-start gap-2 text-sm text-henna-primary font-medium">
+              <MapPin className="w-4 h-4 shrink-0 text-henna-gold mt-1" />
+              <div className="space-y-1.5">
+                <span>{artistProfile.location.travelRadiusNote}</span>
+                <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  {(artistProfile.location.keyZones || ['South Mumbai', 'Bandra', 'Juhu', 'Worli', 'Powai', 'Thane']).map((zone) => (
+                    <span
+                      key={zone}
+                      className="px-2 py-0.5 rounded-md bg-[#800000]/8 border border-[#800000]/20 text-[11px] font-semibold text-[#800000]"
+                    >
+                      {zone}
+                    </span>
+                  ))}
+                  <span className="px-2 py-0.5 rounded-md bg-henna-gold/15 border border-henna-gold/30 text-[11px] font-semibold text-henna-text">
+                    ✈️ Destination Weddings
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Prestige Badges */}
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#800000]/10 border border-[#800000]/25 text-[#800000] text-xs font-semibold">
+                <Sparkles className="w-3.5 h-3.5 text-henna-gold" />
+                25+ Years of Royal Bridal Artistry
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#800000]/10 border border-[#800000]/25 text-[#800000] text-xs font-semibold">
+                100% Organic Henna
+              </span>
             </div>
           </div>
 

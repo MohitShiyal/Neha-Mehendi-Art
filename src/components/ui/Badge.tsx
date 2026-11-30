@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 
 export interface BadgeProps {
   children: React.ReactNode;
-  variant?: 'organic' | 'bridal' | 'gold' | 'default';
+  variant?: 'organic' | 'bridal' | 'gold' | 'default' | 'ochre';
   size?: 'sm' | 'md';
   icon?: React.ReactNode;
   className?: string;
@@ -24,10 +24,11 @@ export const Badge: React.FC<BadgeProps> = ({
   };
 
   const variantStyles = {
-    organic: 'bg-[#6F7A3A]/15 text-[#525B28] border border-[#6F7A3A]/30',
-    bridal: 'bg-[#7A1F2B]/10 text-[#7A1F2B] border border-[#7A1F2B]/25',
-    gold: 'bg-[#C79A45]/15 text-[#9A7326] border border-[#C79A45]/35',
-    default: 'bg-[#F1DEC8] text-[#6E4A3A] border border-[#E2CEB7]',
+    organic: 'bg-[#800000]/10 text-[#800000] border border-[#800000]/30 font-semibold',
+    bridal: 'bg-[#800000] text-[#FFFDD0] border border-[#FFFDD0]/30 font-semibold',
+    gold: 'bg-[#800000]/10 text-[#800000] border border-[#800000]/30 font-semibold shadow-xs',
+    ochre: 'bg-[#FFFDD0] text-[#800000] border border-[#800000]/40 shadow-xs font-semibold',
+    default: 'bg-[#FFFDD0] text-[#800000] border border-[#800000]/25 font-medium',
   };
 
   return (
